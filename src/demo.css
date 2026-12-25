@@ -50,5 +50,5 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 button:focus-visible, input:focus-visible, [role="button"]:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 2px; }
 
 /* The tips page: six stages, so wider cells than the transitions page. */
-.grid.tips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 620px) { .grid.tips { grid-template-columns: repeat(1, minmax(0, 1fr)); } }
+.grid.tips, .grid.patterns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 620px) { .grid.tips, .grid.patterns { grid-template-columns: repeat(1, minmax(0, 1fr)); } }
