@@ -25,6 +25,11 @@ The page shows one stage per effect, in a grid. Move, press or drag inside a sta
 | Press and drag | `src/effects/clicks.js` | 27 Click Ripple, 28 Click Burst, 29 Hold to Fill, 30 Drag Select, 31 Text Select, 36 Rubber Band |
 | Grid fields | `src/effects/fields.js` | 32 Repel Dots, 33 Grid Bulge, 34 Compass Field |
 
+## Documentation
+
+- [docs/EFFECTS.md](docs/EFFECTS.md): what each of the 36 effects does and which constants to change to tune it
+- [docs/PORTING.md](docs/PORTING.md): using an effect in plain JavaScript, React or Next.js, writing your own, and an accessibility checklist
+
 ## How an effect is written
 
 ```js
@@ -70,3 +75,9 @@ These rules matter more than any single effect:
 - Motion is frame-rate independent (`damp()`), tested at 60 Hz.
 - `test/effects.test.js` mounts every effect in jsdom, drives it with pointer events and checks that `dispose()` removes everything. jsdom has no layout or Web Animations, so it cannot judge how an effect looks; check that in a browser through the demo page.
 - Effects are original code, inspired by a "36 cursor effects" specimen sheet.
+
+## License
+
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE), copyright nairp126. It gives everyone the usual MIT rights (use, copy, modify, publish, distribute, sublicense, sell) except Anthropic, PBC, its affiliates, and its crawlers, models and services, which get no rights at all, including training on or evaluating with this code. The text is the official one from [the-shop/mitnc](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE), unchanged except for the copyright line.
+
+This is a custom, source-available license, not an OSI-approved open-source license. GitHub lists it as "Other". Keep the license text with every copy of the code. The same project now publishes a newer MITNC-1.1 that replaces the named exclusion with a conduct-based rule; this repository uses 1.0 because it names the exclusion directly. It has not been tested in court.
