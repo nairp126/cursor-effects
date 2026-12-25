@@ -1,0 +1,40 @@
+:root {
+  --fx-ink: #17212b;
+  --fx-accent: #c8402a;
+  --fx-muted: #7a8290;
+  --fx-paper: #f4efe6;
+  --fx-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fx-mono: ui-monospace, "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fx-paper); color: var(--fx-ink); font-family: var(--fx-font); }
+main { max-width: 1180px; margin: 0 auto; padding: 48px 24px 64px; }
+h1 { margin: 0; font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -0.02em; }
+.sub { margin: 8px 0 0; color: var(--fx-muted); }
+.note { margin: 16px 0 0; padding: 10px 14px; border: 1px solid var(--fx-ink); border-radius: 8px; font-size: 0.9rem; }
+header { margin-bottom: 28px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid #d8d0c1;
+  border-right: 0;
+  border-bottom: 0;
+}
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.cell { border-right: 1px solid #d8d0c1; border-bottom: 1px solid #d8d0c1; }
+.cell-head { display: flex; justify-content: space-between; padding: 8px 10px 0; font: 500 10px/1 var(--fx-mono); color: var(--fx-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.stage {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--fx-paper);
+}
+.cell-name { padding: 0 10px 10px; font-size: 12px; font-weight: 500; }
+footer { margin-top: 16px; color: var(--fx-muted); font-size: 0.85rem; }
+code { font-family: var(--fx-mono); }

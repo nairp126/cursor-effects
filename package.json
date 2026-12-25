@@ -1,0 +1,14 @@
+{
+  "name": "cursor-effects",
+  "version": "0.1.0",
+  "description": "Reference library of 36 cursor effects in plain JavaScript, one small module each.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}
