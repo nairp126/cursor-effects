@@ -1,30 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { JSDOM } from 'jsdom';
-
-// jsdom has no layout, so give every element a fixed size, and stub the Web Animations API.
-const dom = new JSDOM('<!doctype html><body></body>', { pretendToBeVisual: true });
-const { window } = dom;
-for (const k of ['document', 'CustomEvent', 'MouseEvent']) globalThis[k] = window[k];
-globalThis.requestAnimationFrame = window.requestAnimationFrame.bind(window);
-globalThis.cancelAnimationFrame = window.cancelAnimationFrame.bind(window);
-Object.defineProperty(window.HTMLElement.prototype, 'clientWidth', { get: () => 320 });
-Object.defineProperty(window.HTMLElement.prototype, 'clientHeight', { get: () => 160 });
-window.Element.prototype.getBoundingClientRect = function () {
-  return { left: 0, top: 0, right: 320, bottom: 160, width: 320, height: 160 };
-};
-window.Element.prototype.animate = function () {
-  const a = { onfinish: null };
-  setTimeout(() => a.onfinish?.(), 5);
-  return a;
-};
+import { fire, wait, window } from './dom.js';
 
 const { createContext } = await import('../src/core.js');
 const { effects } = await import('../src/effects/index.js');
-
-const fire = (el, type, x, y) =>
-  el.dispatchEvent(new window.MouseEvent(type, { clientX: x, clientY: y, bubbles: type !== 'pointerenter' && type !== 'pointerleave' }));
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 test('the registry holds effects 1 to 36 once each, with names and hints', () => {
   assert.deepEqual(

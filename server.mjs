@@ -12,8 +12,9 @@ createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const rel = normalize(decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
   const file = join(root, rel);
-  // Serve only the demo page and `src/`, nothing else in the project.
-  const allowed = rel === `${sep}index.html` || rel.startsWith(`${sep}src${sep}`);
+  // Serve only the two demo pages and `src/`, nothing else in the project.
+  const pages = [`${sep}index.html`, `${sep}transitions.html`];
+  const allowed = pages.includes(rel) || rel.startsWith(`${sep}src${sep}`);
   if (!file.startsWith(root) || !allowed) {
     res.writeHead(403).end('Forbidden');
     return;
