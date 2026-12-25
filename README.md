@@ -1,6 +1,6 @@
 # Cursor effects
 
-A reference library in plain JavaScript: **36 cursor effects** and **10 interface transitions**. No framework, no runtime dependencies. Each one is a small function you can copy into any project.
+A reference library in plain JavaScript: **36 cursor effects**, **10 interface transitions** and **10 interface tips**. No framework, no runtime dependencies. Each one is a small function you can copy into any project.
 
 Kept as a reference, not a product. It is not connected to any other project.
 
@@ -13,7 +13,7 @@ npm test         # needs `npm install` once (jsdom, for the smoke tests)
 
 The page shows one stage per effect, in a grid. Move, press or drag inside a stage. Effects only run while their stage is on screen.
 
-The 10 transitions have their own page: `http://localhost:5173/transitions.html`.
+The 10 transitions have their own page: `http://localhost:5173/transitions.html`. The interface tips are at `http://localhost:5173/tips.html`.
 
 ## The 36 effects
 
@@ -33,10 +33,15 @@ Interface details that make a product feel built rather than assembled. Unlike t
 
 01 Toggle Squash, 02 Hold to Confirm, 03 Magnetic Button, 04 Tab Pill Glide, 05 Skeleton Handoff, 06 Button to Progress, 07 Origin-Aware Menu, 08 Search Expand, 09 Velocity Tilt, 10 Liquid Heart. See [docs/TRANSITIONS.md](docs/TRANSITIONS.md).
 
+## The 10 interface tips
+
+Six small details you can see working (pulse to confirm, expanding the same element, icon crossfade with blur, rubber band, mask reveal, staging the focus), in `src/tips/`, and four rules written as text (frequency of use, Fitts' law, Hick's law, the Doherty threshold). See [docs/INTERFACE_TIPS.md](docs/INTERFACE_TIPS.md).
+
 ## Documentation
 
 - [docs/EFFECTS.md](docs/EFFECTS.md): what each of the 36 effects does and which constants to change to tune it
 - [docs/TRANSITIONS.md](docs/TRANSITIONS.md): the 10 transitions, their tuning constants, events, keyboard support and reduced-motion behaviour
+- [docs/INTERFACE_TIPS.md](docs/INTERFACE_TIPS.md): the 10 interface tips: six demos with their tuning constants and four rules written out
 - [docs/PORTING.md](docs/PORTING.md): using an effect in plain JavaScript, React or Next.js, writing your own, and an accessibility checklist
 
 ## How an effect is written
@@ -82,8 +87,8 @@ These rules matter more than any single effect:
 ## Notes
 
 - Motion is frame-rate independent (`damp()`), tested at 60 Hz.
-- `test/effects.test.js` and `test/transitions.test.js` mount every effect and transition in jsdom, drive them with pointer and key events and check that `dispose()` removes everything; the transitions also have one behaviour test each. jsdom has no layout or Web Animations, so it cannot judge how an effect looks; check that in a browser through the demo page.
-- Effects are original code, inspired by a "36 cursor effects" specimen sheet. The transitions are original code, inspired by a list of ten transition ideas.
+- `test/effects.test.js`, `test/transitions.test.js` and `test/tips.test.js` mount every effect, transition and tip in jsdom, drive them with pointer and key events and check that `dispose()` removes everything; the transitions also have one behaviour test each. jsdom has no layout or Web Animations, so it cannot judge how an effect looks; check that in a browser through the demo page.
+- Effects are original code, inspired by a "36 cursor effects" specimen sheet. The transitions are original code, inspired by a list of ten transition ideas, and the tips by a list of ten interface design tips.
 
 ## License
 

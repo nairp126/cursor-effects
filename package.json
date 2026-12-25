@@ -1,7 +1,7 @@
 {
   "name": "cursor-effects",
   "version": "0.1.0",
-  "description": "Reference library of 36 cursor effects and 10 interface transitions in plain JavaScript, one small module each.",
+  "description": "Reference library of 36 cursor effects, 10 interface transitions and 10 interface tips in plain JavaScript, one small module each.",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "repository": {

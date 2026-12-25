@@ -56,3 +56,6 @@ export const fillBox = {
   alignItems: 'center',
   justifyContent: 'center',
 };
+
+/** Text for screen readers only: still read out, never seen. */
+export const srOnly = { width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' };
